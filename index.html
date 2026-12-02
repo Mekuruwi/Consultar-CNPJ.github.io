@@ -12,13 +12,30 @@
     <div class="left-panel">
       <div class="header">
         <div class="logo-wrapper">
-          <div class="logo-icon">D</div>
-          <span class="logo-text">Ferramenta de Consulta</span>
+          <div class="logo-icon">CNPJ</div>
+          <span class="logo-text">Consulta empresarial</span>
         </div>
         <h1>Consulta CNPJ</h1>
         <p class="subtitle">Insira os CNPJs manualmente ou faça o upload de um arquivo para consulta em lote.</p>
       </div>
+
+      <details class="field-selector" id="field-selector">
+        <summary>
+          <span>Campos para resultados e planilha</span>
+          <span class="field-count" id="field-count">0 selecionados</span>
+        </summary>
+        <p class="field-help">A API retorna os dados juntos; escolha o que será exibido e exportado. Sua seleção fica salva neste navegador.</p>
+        <div class="field-actions">
+          <button type="button" id="select-all-fields">Selecionar todos</button>
+          <button type="button" id="clear-fields">Limpar seleção</button>
+        </div>
+        <label class="field-search-label" for="field-search">Buscar campo</label>
+        <input id="field-search" class="field-search" type="search" placeholder="Ex.: telefone, CNAE, situação" />
+        <div id="field-options" class="field-options" role="group" aria-label="Campos disponíveis"></div>
+        <p id="field-settings-status" class="field-settings-status" role="status" aria-live="polite"></p>
+      </details>
       
+      <label class="input-label" for="cnpj-input">CNPJs para consultar</label>
       <textarea id="cnpj-input" placeholder="Digite os CNPJs, um por linha..."></textarea>
       
       <div class="file-input-wrapper">
@@ -37,10 +54,10 @@
 
     <div class="right-panel">
       <div class="progress-info">
-        <div class="progress-header" onclick="toggleProgress()">
+        <button type="button" class="progress-header" id="progress-toggle" aria-expanded="true" aria-controls="progress-content">
           <span class="progress-header-title">Andamento da Consulta</span>
-          <svg id="chevron-icon" class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
+          <svg id="chevron-icon" class="chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
         <div class="progress-content" id="progress-content">
           <div class="stats-grid">
             <div class="stat-item">
@@ -68,6 +85,47 @@
             <div id="progress-bar" class="progress-bar"></div>
           </div>
         </div>
+      </div>
+
+      <div class="results-summary" id="results-summary" role="status" aria-live="polite" hidden>
+        <div class="summary-item">
+          <strong id="summary-processed">0</strong>
+          <span>Processados</span>
+        </div>
+        <div class="summary-item summary-found">
+          <strong id="summary-found">0</strong>
+          <span>Encontrados</span>
+        </div>
+        <div class="summary-item summary-not-found">
+          <strong id="summary-not-found">0</strong>
+          <span>Não encontrados</span>
+        </div>
+        <div class="summary-item summary-invalid">
+          <strong id="summary-invalid">0</strong>
+          <span>Inválidos</span>
+        </div>
+        <div class="summary-item summary-failed">
+          <strong id="summary-failed">0</strong>
+          <span>Falhas</span>
+        </div>
+      </div>
+
+      <div class="result-filters" id="result-filters" hidden>
+        <div class="result-filter-control">
+          <label for="result-search">Buscar nos resultados</label>
+          <input id="result-search" type="search" placeholder="CNPJ, empresa, UF ou CNAE" />
+        </div>
+        <div class="result-filter-control">
+          <label for="result-status">Status</label>
+          <select id="result-status">
+            <option value="todos">Todos</option>
+            <option value="encontrado">Encontrados</option>
+            <option value="nao_encontrado">Não encontrados</option>
+            <option value="invalido">Inválidos</option>
+            <option value="falha">Falhas</option>
+          </select>
+        </div>
+        <p class="result-visible-count" id="result-visible-count" role="status" aria-live="polite"></p>
       </div>
 
       <div id="lista-resultados" class="result-list"></div>
